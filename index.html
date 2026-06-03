@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Portfolio — Đinh Tuấn Hiệp</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1a1a2e;--ink-soft:#3d3d5c;--ink-muted:#8888aa;
+  --paper:#fafaf7;--paper-2:#f3f3ee;--paper-3:#eaeae3;
+  --accent:#2d6a4f;--accent-light:#52b788;--gold:#e9c46a;
+  --border:rgba(26,26,46,0.10);--border-soft:rgba(26,26,46,0.06);
+  --r:12px;--font-display:'Playfair Display',Georgia,serif;
+  --font-body:'Be Vietnam Pro',sans-serif;--nav-h:64px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-body);background:var(--paper);color:var(--ink);line-height:1.7;overflow-x:hidden;}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--paper-2);}
+::-webkit-scrollbar-thumb{background:var(--accent-light);border-radius:4px;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav-h);background:rgba(250,250,247,0.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;}
+.nav-logo{font-family:var(--font-display);font-size:1.1rem;font-style:italic;color:var(--ink);}
+.nav-logo span{color:var(--accent);}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{font-size:0.82rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-muted);text-decoration:none;transition:color 0.2s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--accent);transform:scaleX(0);transition:transform 0.2s;}
+.nav-links a:hover{color:var(--ink);}
+.nav-links a:hover::after{transform:scaleX(1);}
+.nav-mob{display:none;background:none;border:none;cursor:pointer;padding:8px;}
+.nav-mob span{display:block;width:22px;height:1.5px;background:var(--ink);margin:5px 0;}
+
+/* HERO */
+#home{min-height:100vh;padding-top:var(--nav-h);display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden;}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:5rem 3rem 5rem 4rem;}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;font-size:0.72rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:1.5rem;}
+.hero-tag::before{content:'';width:24px;height:1px;background:var(--accent);}
+.hero-name{font-family:var(--font-display);font-size:clamp(2.8rem,5vw,4.5rem);line-height:1.1;color:var(--ink);margin-bottom:0.4rem;}
+.hero-name em{font-style:italic;color:var(--accent);display:block;}
+.hero-sub{font-size:1rem;color:var(--ink-soft);margin-bottom:2rem;font-weight:300;line-height:1.8;max-width:400px;}
+.hero-meta{display:flex;gap:2rem;margin-bottom:2.5rem;flex-wrap:wrap;}
+.hero-meta-item{font-size:0.78rem;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.05em;}
+.hero-meta-item strong{display:block;font-size:0.88rem;font-weight:600;color:var(--ink);margin-top:2px;text-transform:none;letter-spacing:0;}
+.hero-cta{display:inline-flex;align-items:center;gap:10px;padding:.75rem 1.75rem;background:var(--ink);color:var(--paper);border-radius:99px;font-size:0.85rem;font-weight:500;text-decoration:none;transition:background 0.2s,transform 0.2s;width:fit-content;}
+.hero-cta:hover{background:var(--accent);transform:translateY(-1px);}
+.hero-right{background:var(--ink);display:flex;flex-direction:column;justify-content:center;padding:5rem 3rem;position:relative;overflow:hidden;}
+.hero-right::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 80% 20%,rgba(82,183,136,.15) 0%,transparent 70%),radial-gradient(ellipse 50% 50% at 20% 80%,rgba(233,196,106,.08) 0%,transparent 70%);}
+.hero-quote{font-family:var(--font-display);font-size:1.4rem;font-style:italic;color:rgba(250,250,247,.9);line-height:1.6;margin-bottom:2.5rem;position:relative;}
+.hero-quote::before{content:'"';font-size:6rem;line-height:.7;color:rgba(82,183,136,.2);display:block;margin-bottom:.5rem;font-style:normal;}
+.hero-obj{list-style:none;position:relative;}
+.hero-obj li{display:flex;align-items:flex-start;gap:12px;color:rgba(250,250,247,.7);font-size:.9rem;margin-bottom:1rem;}
+.hero-obj li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent-light);flex-shrink:0;margin-top:8px;}
+.hero-obj li strong{color:rgba(250,250,247,.95);font-weight:500;display:block;font-size:.85rem;}
+.dot-grid{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(26,26,46,.06) 1px,transparent 1px);background-size:32px 32px;}
+
+/* SECTIONS */
+section{padding:5rem 0;}
+.container{max-width:1100px;margin:0 auto;padding:0 2.5rem;}
+.eyebrow{font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.6rem;display:flex;align-items:center;gap:8px;}
+.eyebrow::before{content:'';width:20px;height:1px;background:var(--accent);}
+.sec-title{font-family:var(--font-display);font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.2;color:var(--ink);margin-bottom:1rem;}
+.sec-desc{font-size:1rem;color:var(--ink-soft);max-width:520px;line-height:1.8;}
+
+/* ABOUT STRIP */
+#about{background:var(--paper-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:4rem 0;}
+.about-grid{display:grid;grid-template-columns:1fr 2px 1fr 2px 1fr;gap:3rem;align-items:start;}
+.about-div{width:1px;background:var(--border);height:100%;min-height:120px;}
+.about-block h3{font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:.75rem;}
+.about-block p{font-size:.95rem;color:var(--ink-soft);line-height:1.8;}
+
+/* PROJECTS */
+#projects{background:var(--paper);}
+.proj-intro{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-bottom:4rem;align-items:end;}
+.task-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+.tc{background:var(--paper);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:transform .25s,box-shadow .25s;}
+.tc:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(26,26,46,.10);}
+.tc-head{padding:1.5rem 1.5rem 1rem;border-bottom:1px solid var(--border-soft);display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;}
+.tc-num{font-family:var(--font-display);font-size:2.2rem;font-weight:700;color:var(--paper-3);line-height:1;flex-shrink:0;}
+.tc-badge{font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:99px;background:rgba(45,106,79,.10);color:var(--accent);}
+.tc-body{padding:1.25rem 1.5rem 1.5rem;}
+.tc-title{font-size:1rem;font-weight:600;color:var(--ink);margin-bottom:.5rem;line-height:1.4;}
+.tc-desc{font-size:.875rem;color:var(--ink-muted);line-height:1.7;margin-bottom:1rem;}
+.tc-crit{font-size:.78rem;color:var(--accent);font-weight:500;}
+.tc-crit::before{content:'↳ ';}
+.tc-detail{border-top:1px solid var(--border-soft);padding-top:1rem;margin-top:1rem;}
+.td-sec{margin-bottom:1.2rem;}
+.td-sec h4{font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:.4rem;}
+.td-sec p{font-size:.85rem;color:var(--ink-soft);line-height:1.7;}
+.td-sec ul{list-style:none;margin-top:.4rem;}
+.td-sec ul li{font-size:.83rem;color:var(--ink-soft);padding:4px 0;display:flex;gap:8px;align-items:flex-start;}
+.td-sec ul li::before{content:'—';color:var(--accent-light);flex-shrink:0;}
+.td-sec code{font-family:monospace;font-size:.8rem;background:var(--paper-3);padding:1px 6px;border-radius:4px;color:var(--ink-soft);}
+.compare-box{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:.75rem;}
+.cb-before,.cb-after{border-radius:8px;padding:10px 12px;font-size:.8rem;line-height:1.6;}
+.cb-before{background:rgba(231,111,81,.07);border:1px solid rgba(231,111,81,.2);color:var(--ink-soft);}
+.cb-after{background:rgba(45,106,79,.07);border:1px solid rgba(45,106,79,.2);color:var(--ink-soft);}
+.cb-label{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;}
+.cb-before .cb-label{color:#c1440e;}
+.cb-after .cb-label{color:var(--accent);}
+.principles-list{list-style:none;margin-top:.5rem;counter-reset:p;}
+.principles-list li{counter-increment:p;display:flex;gap:10px;margin-bottom:6px;font-size:.83rem;color:var(--ink-soft);align-items:flex-start;}
+.principles-list li::before{content:counter(p);font-family:var(--font-display);font-weight:700;font-size:.9rem;color:var(--accent-light);flex-shrink:0;min-width:16px;}
+.source-table{width:100%;font-size:.75rem;border-collapse:collapse;margin-top:6px;}
+.source-table th{background:var(--paper-3);text-align:left;padding:6px 8px;border:1px solid var(--border);font-weight:600;color:var(--ink-soft);}
+.source-table td{padding:6px 8px;border:1px solid var(--border);color:var(--ink-soft);vertical-align:top;}
+.source-table tr:nth-child(even){background:var(--paper-2);}
+.rating-high{color:var(--accent);font-weight:500;}
+.rating-mid{color:#b5820a;font-weight:500;}
+.tool-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:.75rem;}
+.tool-card{background:var(--paper-2);border-radius:8px;padding:10px 12px;font-size:.82rem;}
+.tool-card strong{display:block;font-size:.8rem;font-weight:600;color:var(--ink);margin-bottom:2px;}
+.tool-card span{color:var(--ink-muted);}
+
+/* ── STANDARD PROOF IMAGE ── */
+.proof-img{width:100%;border-radius:8px;border:1px solid var(--border);margin-top:.75rem;display:block;}
+
+/* ── SLIDESHOW (Bài 3 only) ── */
+.slideshow{position:relative;margin-top:.75rem;border-radius:8px;overflow:hidden;border:1px solid var(--border);background:var(--paper-3);}
+.slide{display:none;animation:fadeSlide .5s ease;}
+.slide.active{display:block;}
+.slide img{width:100%;border-radius:0;display:block;}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.slide-caption{font-size:.72rem;color:var(--ink-muted);padding:6px 10px;background:var(--paper-2);text-align:center;border-top:1px solid var(--border);}
+.slide-controls{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 10px;background:var(--paper-2);border-top:1px solid var(--border);}
+.slide-btn{background:none;border:1px solid var(--border);border-radius:99px;padding:3px 12px;font-size:.75rem;font-weight:600;cursor:pointer;color:var(--ink-soft);transition:background .15s,color .15s;}
+.slide-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
+.slide-dots{display:flex;gap:6px;}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--border);cursor:pointer;transition:background .2s;}
+.dot.on{background:var(--accent);}
+.slide-label{font-size:.72rem;color:var(--ink-muted);}
+
+/* REFLECTION */
+#reflection{background:var(--ink);color:var(--paper);position:relative;overflow:hidden;}
+#reflection::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 10% 50%,rgba(45,106,79,.12) 0%,transparent 70%),radial-gradient(ellipse 50% 70% at 90% 20%,rgba(233,196,106,.07) 0%,transparent 70%);pointer-events:none;}
+#reflection .eyebrow{color:var(--accent-light);}
+#reflection .eyebrow::before{background:var(--accent-light);}
+#reflection .sec-title{color:var(--paper);}
+.ref-layout{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;position:relative;}
+.ref-essay{font-size:.97rem;color:rgba(250,250,247,.75);line-height:1.9;}
+.ref-essay p{margin-bottom:1.2rem;}
+.ref-essay strong{color:rgba(250,250,247,.95);font-weight:500;}
+.ref-essay em{color:var(--accent-light);font-style:italic;}
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.sk{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:1rem;}
+.sk-icon{font-size:1.3rem;margin-bottom:6px;}
+.sk-name{font-size:.85rem;font-weight:600;color:rgba(250,250,247,.9);margin-bottom:3px;}
+.sk-desc{font-size:.78rem;color:rgba(250,250,247,.45);line-height:1.5;}
+.sk-bar{margin-top:8px;height:3px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden;}
+.sk-fill{height:100%;background:var(--accent-light);border-radius:99px;}
+
+footer{background:var(--ink);border-top:1px solid rgba(255,255,255,.06);padding:2rem 2.5rem;display:flex;align-items:center;justify-content:space-between;}
+footer p{font-size:.8rem;color:rgba(250,250,247,.3);}
+.ft-badge{font-size:.78rem;font-weight:500;color:var(--accent-light);background:rgba(82,183,136,.1);padding:4px 14px;border-radius:99px;}
+.fade-in{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease;}
+.fade-in.visible{opacity:1;transform:none;}
+
+@media(max-width:768px){
+  .nav-links{display:none;position:absolute;top:64px;left:0;right:0;background:var(--paper);flex-direction:column;padding:1rem 2rem 2rem;border-bottom:1px solid var(--border);gap:1.2rem;}
+  .nav-links.open{display:flex;}
+  .nav-mob{display:block;}
+  #home{grid-template-columns:1fr;}
+  .hero-right{padding:3rem 2rem;min-height:auto;}
+  .hero-left{padding:3rem 2rem 2rem;}
+  .about-grid{grid-template-columns:1fr;}
+  .about-div{display:none;}
+  .task-grid{grid-template-columns:1fr;}
+  .compare-box{grid-template-columns:1fr;}
+  .proj-intro{grid-template-columns:1fr;gap:1.5rem;}
+  .ref-layout{grid-template-columns:1fr;gap:2.5rem;}
+  .tool-row{grid-template-columns:1fr;}
+  footer{flex-direction:column;gap:1rem;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Đinh Tuấn <span>Hiệp</span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Giới thiệu</a></li>
+    <li><a href="#projects">Dự án</a></li>
+    <li><a href="#reflection">Tổng kết</a></li>
+  </ul>
+  <button class="nav-mob" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-left fade-in">
+    <div class="hero-tag">Nhập môn Công nghệ số &amp; AI · MSSV 25021531</div>
+    <h1 class="hero-name">
+      Đinh Tuấn<br>Hiệp
+      <em>Digital Portfolio</em>
+    </h1>
+    <p class="hero-sub">
+      Sinh viên ngành <strong>Công nghệ Hàng không Vũ trụ</strong> — Viện Công nghệ Hàng không Vũ trụ, Đại học Công nghệ (UET). Khám phá giao thoa giữa kỹ thuật aerospace và kỷ nguyên trí tuệ nhân tạo.
+    </p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">Ngành học<strong>Hàng không Vũ trụ</strong></div>
+      <div class="hero-meta-item">MSSV<strong>25021531</strong></div>
+      <div class="hero-meta-item">Năm học<strong>2025–2026</strong></div>
+    </div>
+    <a href="#projects" class="hero-cta">Xem các bài tập ↓</a>
+  </div>
+  <div class="hero-right">
+    <div class="dot-grid"></div>
+    <blockquote class="hero-quote fade-in" style="transition-delay:.2s">
+      AI là công cụ hỗ trợ tuyệt vời — nhưng con người phải giữ vai trò "Tổng biên tập" để đảm bảo tính nhân văn và độ chính xác.
+    </blockquote>
+    <ul class="hero-obj fade-in" style="transition-delay:.35s">
+      <li><div><strong>Làm chủ công cụ số</strong>Tổ chức tệp khoa học, tìm kiếm học thuật nâng cao, sử dụng AI có hệ thống — không chỉ biết dùng mà hiểu nguyên lý.</div></li>
+      <li><div><strong>Nghiên cứu ứng dụng thực tế trong ngành</strong>Kết nối Machine Learning, Predictive Maintenance và tự động hóa với lĩnh vực hàng không vũ trụ — chủ đề LEO, turbofan, digital twin.</div></li>
+      <li><div><strong>Tư duy Human-in-the-loop</strong>AI là trợ lý, con người là người kiểm chứng, tinh chỉnh và chịu trách nhiệm với đầu ra — không phụ thuộc mù quáng.</div></li>
+      <li><div><strong>Liêm chính học thuật</strong>Minh bạch hoàn toàn về việc dùng AI, đối chiếu nguồn gốc, và giữ vững bản sắc tư duy cá nhân trong mọi sản phẩm.</div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<div id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-block fade-in">
+        <h3>Về môn học</h3>
+        <p>Môn "Nhập môn Công nghệ số và Trí tuệ nhân tạo" cung cấp nền tảng lý luận và thực hành về công nghệ số, AI, kỹ năng số — xây dựng năng lực số toàn diện cho sinh viên kỹ thuật thế kỷ 21.</p>
+      </div>
+      <div class="about-div"></div>
+      <div class="about-block fade-in" style="transition-delay:.15s">
+        <h3>Mục đích Portfolio</h3>
+        <p>Portfolio này không chỉ là bài nộp — đây là không gian lưu trữ minh chứng học tập, phản ánh quá trình tư duy và thể hiện sự trưởng thành về năng lực số qua 6 nhiệm vụ thực hành gắn với ngành Hàng không Vũ trụ.</p>
+      </div>
+      <div class="about-div"></div>
+      <div class="about-block fade-in" style="transition-delay:.3s">
+        <h3>Phương pháp tiếp cận</h3>
+        <p>Mỗi bài trình bày theo khung: <em>Mục tiêu → Quá trình thực hiện → Minh chứng → Tư duy phản biện.</em> Chủ đề xuyên suốt: ứng dụng AI trong lĩnh vực hàng không vũ trụ.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="proj-intro">
+      <div>
+        <div class="eyebrow">Hệ thống bài tập</div>
+        <h2 class="sec-title">6 Nhiệm vụ<br>Thực hành</h2>
+      </div>
+      <p class="sec-desc fade-in">Từ quản lý tệp tin cơ bản đến đạo đức AI — mỗi nhiệm vụ là một lớp kỹ năng số được xây dựng có hệ thống, phản ánh hành trình từ người mới bắt đầu đến người dùng công nghệ có trách nhiệm trong môi trường kỹ thuật cao của ngành Hàng không Vũ trụ.</p>
+    </div>
+
+    <div class="task-grid">
+
+      <!-- BÀI 1 -->
+      <div class="tc fade-in">
+        <div class="tc-head">
+          <div class="tc-num">01</div>
+          <span class="tc-badge">Tiêu chí 2 · 1đ</span>
+        </div>
+        <div class="tc-body">
+          <h3 class="tc-title">Thao tác cơ bản với Tệp tin và Thư mục</h3>
+          <p class="tc-desc">Rèn luyện kỹ năng tạo, đổi tên, sao chép, di chuyển và xóa tệp tin/thư mục thành thạo trên Windows. Xây dựng hệ thống tổ chức dữ liệu cá nhân khoa học.</p>
+          <div class="tc-crit">Cấu trúc khoa học · Quy tắc đặt tên sáng tạo · Mô tả sâu sắc</div>
+          <div class="tc-detail">
+            <div class="td-sec">
+              <h4>Mục tiêu bài tập</h4>
+              <p>Rèn luyện kỹ năng thao tác tệp tin thành thạo trên Windows — tạo thư mục, đổi tên, sao chép (Ctrl+C/V), di chuyển (Ctrl+X/V), xóa thường và xóa vĩnh viễn (Shift+Delete), và khôi phục từ Recycle Bin.</p>
+            </div>
+            <div class="td-sec">
+              <h4>Quá trình thực hiện</h4>
+              <ul>
+                <li>Mở File Explorer (Windows + E), truy cập OneDrive cá nhân</li>
+                <li>Tạo thư mục gốc: <code>ThucHanh_DinhTuanHiep</code></li>
+                <li>Tạo tệp văn bản <code>GhiChu.txt</code> → đổi tên thành <code>GhiChuQuanTrong.txt</code></li>
+                <li>Tạo thư mục con <code>TaiLieu</code>, thực hành Copy &amp; Paste (Ctrl+C/V)</li>
+                <li>Tạo tệp <code>DiChuyen.txt</code> → Cut &amp; Paste (Ctrl+X/V) vào <code>TaiLieu</code></li>
+                <li>Xóa <code>GhiChuQuanTrong.txt</code> (vào Recycle Bin) → thực hành Restore</li>
+                <li>Xóa vĩnh viễn <code>DiChuyen.txt</code> bằng Shift+Delete</li>
+              </ul>
+            </div>
+            <div class="td-sec">
+              <h4>Quy tắc đặt tên được thiết kế</h4>
+              <p>Áp dụng quy ước đặt tên chuẩn hóa: <code>YYYYMMDD_[MoTa]_[TenTacGia].ext</code> — ví dụ: <code>20260412_SRS-v1.2_DinhTuanHiep.docx</code>. Quy tắc này đảm bảo sắp xếp tự động theo thời gian, tránh nhầm lẫn phiên bản và dễ tìm kiếm trong dự án dài hạn.</p>
+            </div>
+            <img src="Picture1_bai1.png" alt="Minh chứng thư mục ThucHanh_DinhTuanHiep trên Windows File Explorer" class="proof-img">
+          </div>
+        </div>
+      </div>
+
+      <!-- BÀI 2 -->
+      <div class="tc fade-in" style="transition-delay:.1s">
+        <div class="tc-head">
+          <div class="tc-num">02</div>
+          <span class="tc-badge">Tiêu chí 3 · 1đ</span>
+        </div>
+        <div class="tc-body">
+          <h3 class="tc-title">Tìm kiếm và Đánh giá Thông tin Học thuật</h3>
+          <p class="tc-desc">Chiến lược tìm kiếm 3 lớp với 5+ toán tử Boolean, xây dựng bộ tài liệu 15 nguồn về ứng dụng ML trong bảo trì dự đoán động cơ turbofan hàng không.</p>
+          <div class="tc-crit">Linh hoạt trên 4 toán tử · Bảng đánh giá độ tin cậy · Phân tích chiến lược sâu sắc</div>
+          <div class="tc-detail">
+            <div class="td-sec">
+              <h4>Chủ đề nghiên cứu</h4>
+              <p>Ứng dụng học máy trong bảo trì dự đoán động cơ tuabin hàng không — ước lượng thời gian sử dụng còn lại (RUL) từ dữ liệu cảm biến, trực tiếp bám sát ngành Công nghệ Hàng không Vũ trụ.</p>
+            </div>
+            <div class="td-sec">
+              <h4>Chiến lược tìm kiếm 3 lớp</h4>
+              <ul>
+                <li><strong>Lớp 1 — Phát hiện:</strong> Google Scholar: <code>"predictive maintenance aircraft engine" AND "RUL"</code>, <code>"C-MAPSS" OR "NGAFID"</code>, <code>intitle:"turbofan remaining useful life"</code></li>
+                <li><strong>Lớp 2 — Truy xuất gốc:</strong> ScienceDirect, SpringerLink, arXiv, Wiley — <code>filetype:pdf "deep learning" AND "turbofan"</code></li>
+                <li><strong>Lớp 3 — Đối chiếu bối cảnh:</strong> <code>site:nasa.gov "CMAPSS"</code>, <code>site:easa.europa.eu "artificial intelligence"</code>, <code>site:faa.gov "AI safety"</code></li>
+              </ul>
+            </div>
+            <div class="td-sec">
+              <h4>Bảng đánh giá độ tin cậy nguồn (6 nguồn tiêu biểu)</h4>
+              <div style="overflow-x:auto">
+                <table class="source-table">
+                  <thead><tr><th>Tài liệu</th><th>Loại nguồn</th><th>TG</th><th>NXB</th><th>PP</th><th>TD</th><th>CN</th><th>Tổng</th><th>Xếp hạng</th></tr></thead>
+                  <tbody>
+                    <tr><td>Saxena et al. (2008) — C-MAPSS</td><td>Hội nghị NASA/IEEE</td><td>2</td><td>2</td><td>2</td><td>2</td><td>1</td><td class="rating-high">9/10</td><td class="rating-high">Rất cao</td></tr>
+                    <tr><td>Li, Ding &amp; Sun (2018) — DCNN RUL</td><td>Reliability Eng.</td><td>2</td><td>2</td><td>2</td><td>2</td><td>1</td><td class="rating-high">9/10</td><td class="rating-high">Rất cao</td></tr>
+                    <tr><td>Ellefsen et al. (2019) — Semi-supervised</td><td>Reliability Eng.</td><td>2</td><td>2</td><td>2</td><td>2</td><td>1</td><td class="rating-high">9/10</td><td class="rating-high">Rất cao</td></tr>
+                    <tr><td>Chen et al. (2023) — Federated learning</td><td>Reliability Eng.</td><td>2</td><td>2</td><td>2</td><td>1</td><td>2</td><td class="rating-high">9/10</td><td class="rating-high">Rất cao</td></tr>
+                    <tr><td>EASA (2024) — AI and Aviation</td><td>Nguồn EASA chính thống</td><td>2</td><td>2</td><td>1</td><td>1</td><td>2</td><td class="rating-high">8/10</td><td class="rating-high">Cao</td></tr>
+                    <tr><td>Azyus &amp; Wijaya (2022)</td><td>Tạp chí JCSTS</td><td>1</td><td>1</td><td>1</td><td>1</td><td>2</td><td class="rating-mid">6/10</td><td class="rating-mid">Khá</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p style="font-size:.72rem;color:var(--ink-muted);margin-top:4px">TG=tác giả · NXB=nơi xuất bản · PP=phương pháp · TD=mức trích dẫn · CN=tính cập nhật (mỗi tiêu chí tối đa 2đ)</p>
+            </div>
+            <img src="Picture1_bai2.png" alt="Bảng tổng hợp nguồn thông tin và đánh giá độ tin cậy — Bài tập 2" class="proof-img">
+          </div>
+        </div>
+      </div>
+
+      <!-- BÀI 3 — SLIDESHOW -->
+      <div class="tc fade-in" style="transition-delay:.05s">
+        <div class="tc-head">
+          <div class="tc-num">03</div>
+          <span class="tc-badge">Tiêu chí 4 · 1đ</span>
+        </div>
+        <div class="tc-body">
+          <h3 class="tc-title">Viết Prompt Hiệu quả cho AI</h3>
+          <p class="tc-desc">Áp dụng kỹ thuật Prompt Engineering (Persona + Ngữ cảnh + Nhiệm vụ + Định dạng) và so sánh kết quả thực tế giữa ChatGPT và Gemini với cùng một câu hỏi.</p>
+          <div class="tc-crit">Prompt Engineering thành thạo · Phân tích cơ chế LLM · So sánh rất sâu sắc</div>
+          <div class="tc-detail">
+            <div class="td-sec">
+              <h4>So sánh Before &amp; After — Prompt thực tế đã dùng</h4>
+              <div class="compare-box">
+                <div class="cb-before">
+                  <div class="cb-label">❌ Trước (sơ sài)</div>
+                  <p>"AI là gì? Giải thích đơn giản cho sinh viên mới học và nêu 3 ví dụ cụ thể trong học tập và đời sống hằng ngày."</p>
+                </div>
+                <div class="cb-after">
+                  <div class="cb-label">✓ Sau (cải tiến)</div>
+                  <p>"Hãy đóng vai chuyên gia phân tích công nghệ hàng không vũ trụ và blogger khoa học. Viết bản nháp blog 'Vượt qua bầu khí quyển: AI đang định hình lại tương lai ngành hàng không vũ trụ'. Đối tượng: sinh viên công nghệ. Phân tích 3 ứng dụng cốt lõi. Mỗi ứng dụng cần ví dụ thực tế (NASA/SpaceX/Airbus). Kết bài nêu thách thức đạo đức."</p>
+                </div>
+              </div>
+            </div>
+            <div class="td-sec">
+              <h4>Đóng góp cá nhân trong bản hoàn thiện (Human-in-the-loop)</h4>
+              <ul>
+                <li><strong>Viết lại mở đầu:</strong> Thay đoạn khô khan của AI bằng storytelling lấy cảm hứng từ phim Interstellar + câu hỏi tự suy ngẫm về TARS</li>
+                <li><strong>Bổ sung bối cảnh Việt Nam:</strong> Tự nghiên cứu thêm về VNSC và ứng dụng ML trong cảnh báo thiên tai — AI không tự biết thông tin này</li>
+                <li><strong>Fact-check dữ liệu:</strong> Kiểm chứng hệ thống AEGIS trên Perseverance, bổ sung chi tiết kỹ thuật mà Gemini bỏ lỡ</li>
+                <li><strong>Phản biện đạo đức:</strong> Thêm phân tích "Hộp đen AI" và câu hỏi trách nhiệm pháp lý — Gemini không đề cập nếu không được yêu cầu</li>
+              </ul>
+            </div>
+            <div class="td-sec">
+              <h4>Tại sao Prompt cải tiến cho kết quả vượt trội?</h4>
+              <p>LLM hoạt động bằng cách dự đoán token tiếp theo dựa trên ngữ cảnh đầu vào. Prompt sơ sài → không gian xác suất rộng → đầu ra chung chung. Khi chỉ định Persona ("chuyên gia hàng không"), mô hình kích hoạt cluster kiến thức chuyên biệt trong không gian embedding, thu hẹp không gian tạo sinh và tăng độ liên quan. Xác định đối tượng độc giả điều chỉnh thêm tone và mức độ kỹ thuật của đầu ra.</p>
+            </div>
+
+            <!-- SLIDESHOW CHỈ ở Bài 3 -->
+            <div class="td-sec">
+              <h4>Minh chứng thực tế — kết quả 2 công cụ AI với cùng câu hỏi</h4>
+              <div class="slideshow" id="ss3">
+                <div class="slide active">
+                  <img src="Picture1_bai3.png" alt="Kết quả ChatGPT — prompt sơ sài về AI">
+                  <div class="slide-caption">Ảnh 1/2 — ChatGPT: câu trả lời với prompt ban đầu (chưa tối ưu)</div>
+                </div>
+                <div class="slide">
+                  <img src="Picture2_bai3.png" alt="Kết quả Gemini — prompt cải tiến với Persona và cấu trúc đầy đủ">
+                  <div class="slide-caption">Ảnh 2/2 — Gemini: câu trả lời sau khi áp dụng Prompt Engineering đầy đủ</div>
+                </div>
+                <div class="slide-controls">
+                  <button class="slide-btn" onclick="moveSlide('ss3',-1)">&#8592; Trước</button>
+                  <div class="slide-dots" id="dots3">
+                    <div class="dot on" onclick="goSlide('ss3',0)"></div>
+                    <div class="dot" onclick="goSlide('ss3',1)"></div>
+                  </div>
+                  <button class="slide-btn" onclick="moveSlide('ss3',1)">Sau &#8594;</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- BÀI 4 -->
+      <div class="tc fade-in" style="transition-delay:.15s">
+        <div class="tc-head">
+          <div class="tc-num">04</div>
+          <span class="tc-badge">Tiêu chí 5 · 1đ</span>
+        </div>
+        <div class="tc-body">
+          <h3 class="tc-title">Hợp tác Trực tuyến cho Dự án Nhóm</h3>
+          <p class="tc-desc">Nhóm 34 — Dự án "Website Quản lý Lịch Học Cá Nhân" (10–17/04/2026). Vai trò: phân tích yêu cầu &amp; tài liệu hóa. Phối hợp 4 công cụ đồng thời.</p>
+          <div class="tc-crit">Tích hợp tính năng nâng cao · Tối ưu quy trình nhóm · Giải quyết xung đột</div>
+          <div class="tc-detail">
+            <div class="td-sec">
+              <h4>4 Công cụ hợp tác đã sử dụng</h4>
+              <div class="tool-row">
+                <div class="tool-card"><strong>Facebook (Groups)</strong><span>Quản lý task, phân công, theo dõi tiến độ — cập nhật trạng thái 3 lần/tuần</span></div>
+                <div class="tool-card"><strong>Google Docs</strong><span>Đồng soạn SRS, biên bản họp — 47 lượt chỉnh sửa, 12 comments phản hồi</span></div>
+                <div class="tool-card"><strong>Google Drive</strong><span>Lưu trữ 5 cấp thư mục, quy ước đặt tên YYYYMMDD_[MoTa]_DinhTuanHiep.ext</span></div>
+              </div>
+              <div style="margin-top:8px">
+                <div class="tool-card"><strong>Microsoft Teams</strong><span>Liên lạc chính — 38 tin nhắn, 2 cuộc họp online, ghim thông báo quan trọng bằng tính năng "Pin"</span></div>
+              </div>
+            </div>
+            <div class="td-sec">
+              <h4>Cấu trúc thư mục Google Drive (5 cấp)</h4>
+              <ul>
+                <li><code>01_Tai-lieu-yeu-cau/</code> — SRS, use case, wireframe</li>
+                <li><code>02_Bien-ban-hop/</code> — Biên bản cuộc họp theo ngày</li>
+                <li><code>03_Minh-chung-ca-nhan/</code> — Ảnh chụp màn hình nhật ký cá nhân</li>
+                <li><code>04_Tai-nguyen-tham-khao/</code> — Link bài viết, slide tham khảo</li>
+                <li><code>05_Phan-mem-cong-cu/</code> — Installer, config files</li>
+              </ul>
+            </div>
+            <div class="td-sec">
+              <h4>3 Thách thức gặp phải và cách giải quyết</h4>
+              <ul>
+                <li><strong>Xung đột phiên bản tài liệu:</strong> 3 bản SRS song song → chuyển toàn bộ sang Google Docs, thiết lập "1 tài liệu gốc duy nhất"</li>
+                <li><strong>Phân công trùng lặp:</strong> 2 người cùng viết use case → chia nhỏ sub-task, gán người phụ trách, quy tắc cập nhật "In Progress" ngay khi bắt đầu</li>
+                <li><strong>Giao tiếp bất đồng bộ:</strong> Tin nhắn quan trọng bị "chìm" → @mention cụ thể + deadline phản hồi 4 giờ + biên bản họp sau mỗi meeting</li>
+              </ul>
+            </div>
+            <img src="Picture1_bai4.png" alt="Minh chứng bài 4 — Google Docs phân công công việc nhóm, cuộc họp Google Meet" class="proof-img">
+          </div>
+        </div>
+      </div>
+
+      <!-- BÀI 5 -->
+      <div class="tc fade-in">
+        <div class="tc-head">
+          <div class="tc-num">05</div>
+          <span class="tc-badge">Tiêu chí 6 · 1đ</span>
+        </div>
+        <div class="tc-body">
+          <h3 class="tc-title">Sáng tạo Nội dung với AI tạo sinh</h3>
+          <p class="tc-desc">Xây dựng bộ sản phẩm truyền thông gồm bài blog chuyên sâu về AI trong Aerospace và infographic tóm tắt. Phối hợp 3 công cụ AI: Gemini, Leonardo.ai, Canva AI.</p>
+          <div class="tc-crit">Sản phẩm rất chuyên nghiệp · Quy trình 4 bước · Human-in-the-loop · Tận dụng tối đa AI</div>
+          <div class="tc-detail">
+            <div class="td-sec">
+              <h4>Quy trình 4 bước sản xuất nội dung số</h4>
+              <ul>
+                <li><strong>Bước 1 — Ý tưởng (Human):</strong> Xác định chủ đề "AI trong Aerospace", 3 ứng dụng cốt lõi, đối tượng độc giả (sinh viên công nghệ) và tone truyền cảm hứng</li>
+                <li><strong>Bước 2 — Tạo thô (AI — Gemini):</strong> Dùng Prompt Engineering cấu trúc Persona để tạo bản nháp văn bản; Leonardo.ai tạo ảnh cover vũ trụ chất lượng cao</li>
+                <li><strong>Bước 3 — Biên tập (Human &gt;50%):</strong> Viết lại mở bài (storytelling Interstellar), bổ sung bối cảnh VNSC Việt Nam, fact-check AEGIS, thêm phân tích "hộp đen AI"</li>
+                <li><strong>Bước 4 — Thiết kế &amp; Xuất bản (Canva AI):</strong> Chắt lọc từ khóa, sắp xếp infographic process layout, tinh chỉnh bảng màu xanh aerospace và font "Public Sans"</li>
+              </ul>
+            </div>
+            <div class="td-sec">
+              <h4>Đánh giá 3 công cụ AI đã sử dụng</h4>
+              <ul>
+                <li><strong>Gemini:</strong> Hiểu ngữ cảnh tốt, tiếng Việt mượt — nhưng đôi khi dài dòng, cần kiểm chứng thông tin kỹ thuật</li>
+                <li><strong>Leonardo.ai:</strong> Chất lượng ảnh nghệ thuật cao, tinh chỉnh sâu — giới hạn lượt tạo ở bản miễn phí, cần prompt tiếng Anh chuyên sâu</li>
+                <li><strong>Canva AI:</strong> Dàn trang cực nhanh, thư viện phong phú — bố cục tự động đôi khi chưa tối ưu thẩm mỹ chuyên sâu</li>
+              </ul>
+            </div>
+            <div class="td-sec">
+              <h4>Tỷ lệ đóng góp cá nhân</h4>
+              <p>Hơn 50% nội dung bài blog được viết/tinh chỉnh thủ công: mở đầu storytelling, bối cảnh Việt Nam, fact-check chi tiết kỹ thuật, và phân tích đạo đức — những phần AI không thể tự tạo ra nếu thiếu sự định hướng và kiểm soát của con người.</p>
+            </div>
+            <img src="Picture1_bai5.jpg" alt="Infographic sản phẩm Bài 5 — Tinh chỉnh từng câu lệnh, vươn tới những vì sao" class="proof-img">
+          </div>
+        </div>
+      </div>
+
+      <!-- BÀI 6 -->
+      <div class="tc fade-in" style="transition-delay:.1s">
+        <div class="tc-head">
+          <div class="tc-num">06</div>
+          <span class="tc-badge">Tiêu chí 7 · 1đ</span>
+        </div>
+        <div class="tc-body">
+          <h3 class="tc-title">AI Có Trách nhiệm trong Học thuật</h3>
+          <p class="tc-desc">Nghiên cứu chính sách UET và RMIT về sử dụng AI. Thực nghiệm viết tiểu luận Lịch sử Đảng với sự hỗ trợ của Gemini. Xây dựng bộ nguyên tắc cá nhân từ trải nghiệm thực tế.</p>
+          <div class="tc-crit">Nguyên tắc chi tiết · Tư duy phản biện cao · Đề xuất giải pháp đạo đức · So sánh chính sách</div>
+          <div class="tc-detail">
+            <div class="td-sec">
+              <h4>Ranh giới: hỗ trợ hợp lệ vs. gian lận học thuật (từ thực nghiệm)</h4>
+              <ul>
+                <li><strong>Hợp lệ:</strong> Dùng Gemini lập dàn ý + tổng hợp bối cảnh lịch sử chung → tiết kiệm 50% thời gian chuẩn bị</li>
+                <li><strong>Hallucination phát hiện:</strong> AI mập mờ hoặc sai tên nghị quyết chỉ đạo cuối 1953 — buộc phải tự kiểm chứng và rewrite toàn bộ phần văn kiện qua Giáo trình gốc (Bộ GD&amp;ĐT)</li>
+                <li><strong>Kết luận:</strong> AI giỏi tổng hợp khung, nhưng chi tiết chuyên sâu và tư tưởng chỉ đạo phải do con người xác minh và bổ sung</li>
+              </ul>
+            </div>
+            <div class="td-sec">
+              <h4>So sánh chính sách: UET vs. RMIT</h4>
+              <div style="overflow-x:auto">
+                <table class="source-table">
+                  <thead><tr><th>Tiêu chí</th><th>UET (ĐHQGHN)</th><th>RMIT Việt Nam</th></tr></thead>
+                  <tbody>
+                    <tr><td>Cách tiếp cận AI</td><td>Khuyến khích, quản lý qua tỷ lệ đạo văn (DoIT)</td><td>Phân loại 4 cấp độ theo từng dạng bài tập</td></tr>
+                    <tr><td>Yêu cầu trích dẫn</td><td>Khai báo nguồn minh bạch</td><td>Chuẩn APA 7th hoặc Harvard</td></tr>
+                    <tr><td>Phương thức xác minh</td><td>Phần mềm DoIT + vấn đáp trực tiếp</td><td>Version History file + nhất quán văn phong</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="td-sec">
+              <h4>Bộ 5 nguyên tắc cốt lõi — xây dựng từ trải nghiệm thực tế</h4>
+              <ol class="principles-list">
+                <li><strong>Tự chủ (Human-in-the-loop):</strong> Bản thân luôn là người chịu trách nhiệm cuối cùng. AI chỉ đóng vai trò trợ lý gợi ý, không phải người ra quyết định thay cho tư duy của chính mình.</li>
+                <li><strong>Thẩm định (Fact-checking):</strong> Không bao giờ tin tưởng 100% vào dữ liệu do AI cung cấp. Mọi số liệu, tên văn kiện, chi tiết kỹ thuật đều phải đối chiếu nguồn gốc độc lập.</li>
+                <li><strong>Trích dẫn (Transparency):</strong> Khai báo minh bạch — đoạn văn hay cấu trúc ý tưởng nào có sự can thiệp của AI đều được ghi chú và trích dẫn theo đúng chuẩn học thuật.</li>
+                <li><strong>Tôn trọng (Privacy &amp; IP):</strong> Tôn trọng bản quyền và bảo mật. Tuyệt đối không tải tài liệu nội bộ, thông tin cá nhân hoặc chất xám chưa công bố của người khác lên các nền tảng AI công cộng.</li>
+                <li><strong>Thực lực (Skill Preservation):</strong> Dùng AI để nâng tầm, không dùng để lười biếng. Quy tắc bắt buộc: phải tự suy nghĩ, vạch ra ý tưởng ít nhất 15 phút trước khi gõ lệnh nhờ AI hỗ trợ.</li>
+              </ol>
+            </div>
+            <img src="Picture1_bai6.png" alt="Infographic Nguyên tắc sử dụng AI có trách nhiệm — Bài tập 6" class="proof-img">
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end task-grid -->
+  </div>
+</section>
+
+<!-- REFLECTION -->
+<section id="reflection">
+  <div class="container">
+    <div class="eyebrow">Nhìn lại hành trình</div>
+    <h2 class="sec-title" style="margin-bottom:3rem">Tổng kết &amp;<br>Tư duy phản chiếu</h2>
+    <div class="ref-layout">
+      <div class="ref-essay fade-in">
+        <p>Khi bắt đầu môn học này, tôi đặt câu hỏi đơn giản: <em>"AI sẽ giúp ích gì cho một sinh viên kỹ thuật hàng không vũ trụ?"</em> Sau hành trình 6 bài tập thực hành, tôi nhận ra câu hỏi đúng hơn phải là: <em>"Làm thế nào để sử dụng AI một cách có trách nhiệm và hiệu quả trong môi trường kỹ thuật đòi hỏi độ chính xác tuyệt đối?"</em></p>
+        <p><strong>Những kỹ năng quan trọng nhất tôi đã làm chủ</strong> không chỉ là kỹ thuật — mà là tư duy hệ thống. Tổ chức tệp tin theo chuẩn <code>YYYYMMDD_[MoTa]_[TenTacGia]</code> không phải là việc của thư ký — đó là thiết kế quy trình tái sử dụng. Chiến lược tìm kiếm 3 lớp cho thấy không có nguồn nào là hoàn hảo: dữ liệu mô phỏng C-MAPSS rất mạnh nhưng không thay thế được dữ liệu bay thực từ NGAFID.</p>
+        <p><strong>Thách thức lớn nhất</strong> là phân biệt giữa AI làm <em>tốt</em> và AI làm <em>đúng</em> — đặc biệt khi viết tiểu luận Lịch sử Đảng. Gemini tổng hợp bối cảnh lịch sử rất trôi chảy, nhưng lại mập mờ hoặc sai tên nghị quyết chỉ đạo — điều sẽ là sai lầm nghiêm trọng nếu tôi không đối chiếu Giáo trình gốc. Bài học này định hình nguyên tắc số 2 trong bộ nguyên tắc cá nhân: kiểm chứng bắt buộc.</p>
+        <p><strong>Về sự trưởng thành tư duy số:</strong> Trong ngành hàng không vũ trụ, nơi một sai số nhỏ có thể dẫn đến thảm họa, việc ứng dụng AI không chỉ là bài toán kỹ thuật — mà là bài toán hệ thống: dữ liệu phải đủ tốt, mô hình phải giải thích được, và toàn bộ quy trình phải phù hợp với logic an toàn. <strong>AI là cơ phó đáng tin cậy — con người là cơ trưởng chịu trách nhiệm.</strong></p>
+      </div>
+      <div class="fade-in" style="transition-delay:.2s">
+        <div style="font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(250,250,247,.4);margin-bottom:1rem">Kỹ năng đã làm chủ</div>
+        <div class="skills-grid">
+          <div class="sk"><div class="sk-icon">📁</div><div class="sk-name">Quản lý dữ liệu</div><div class="sk-desc">Cấu trúc thư mục 5 cấp, quy tắc đặt tên YYYYMMDD</div><div class="sk-bar"><div class="sk-fill" style="width:90%"></div></div></div>
+          <div class="sk"><div class="sk-icon">🔬</div><div class="sk-name">Tìm kiếm học thuật</div><div class="sk-desc">Chiến lược 3 lớp, 15 nguồn, bảng đánh giá 5 tiêu chí</div><div class="sk-bar"><div class="sk-fill" style="width:88%"></div></div></div>
+          <div class="sk"><div class="sk-icon">🤖</div><div class="sk-name">Prompt Engineering</div><div class="sk-desc">Persona + Ngữ cảnh + Nhiệm vụ + Định dạng</div><div class="sk-bar"><div class="sk-fill" style="width:82%"></div></div></div>
+          <div class="sk"><div class="sk-icon">👥</div><div class="sk-name">Cộng tác số</div><div class="sk-desc">4 công cụ song song, giải quyết xung đột bất đồng bộ</div><div class="sk-bar"><div class="sk-fill" style="width:78%"></div></div></div>
+          <div class="sk"><div class="sk-icon">🚀</div><div class="sk-name">Sáng tạo AI</div><div class="sk-desc">Human-in-the-loop &gt;50%, 3 công cụ AI kết hợp</div><div class="sk-bar"><div class="sk-fill" style="width:80%"></div></div></div>
+          <div class="sk"><div class="sk-icon">⚖️</div><div class="sk-name">Đạo đức AI</div><div class="sk-desc">5 nguyên tắc cốt lõi, so sánh chính sách UET–RMIT</div><div class="sk-bar"><div class="sk-fill" style="width:92%"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 · Đinh Tuấn Hiệp · MSSV 25021531 · Đại học Công nghệ (UET)</p>
+  <span class="ft-badge">Nhập môn Công nghệ số &amp; AI</span>
+</footer>
+
+<script>
+/* Fade-in on scroll */
+const obs = new IntersectionObserver(e => e.forEach(x => {
+  if (x.isIntersecting) x.target.classList.add('visible');
+}), {threshold:.1});
+document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+/* Slideshow engine */
+const ssState = {};
+
+function initSlideshow(id) {
+  if (!ssState[id]) ssState[id] = 0;
+}
+
+function getSlides(id) {
+  return document.querySelectorAll('#' + id + ' .slide');
+}
+
+function getDots(dotId) {
+  return document.querySelectorAll('#' + dotId + ' .dot');
+}
+
+function showSlide(id, idx) {
+  initSlideshow(id);
+  const slides = getSlides(id);
+  const total = slides.length;
+  idx = (idx + total) % total;
+  ssState[id] = idx;
+  slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+  const dotContainerId = 'dots' + id.replace('ss','');
+  const dots = document.querySelectorAll('#' + dotContainerId + ' .dot');
+  dots.forEach((d, i) => d.classList.toggle('on', i === idx));
+}
+
+function moveSlide(id, dir) {
+  initSlideshow(id);
+  showSlide(id, ssState[id] + dir);
+}
+
+function goSlide(id, idx) {
+  showSlide(id, idx);
+}
+
+/* Auto-advance Bài 3 slideshow every 4 seconds */
+setInterval(function() { moveSlide('ss3', 1); }, 4000);
+
+/* Mobile nav */
+</script>
+</body>
+</html>
